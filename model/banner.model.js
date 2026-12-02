@@ -6,6 +6,7 @@ const BannerSchema = new mongoose.Schema(
     subtitle: { type: String, trim: true },
     imageUrl: { type: String, required: true, trim: true },
     imagePublicId: { type: String, default: "" },
+    mobileImageUrl: { type: String, trim: true, default: "" },
     targetUrl: { type: String, required: true, trim: true },
     width: { type: Number, default: 1200 },
     height: { type: Number, default: 675 },

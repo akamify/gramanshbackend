@@ -121,7 +121,7 @@ const buildDefaultSiteSettings = () => ({
   footerTitle: getEnvString("NEXT_PUBLIC_SITE_NAME") || "STREETRIOT",
   footerDescription:
     getEnvString("NEXT_PUBLIC_FOOTER_DESCRIPTION") ||
-    "Forging the future of urban streetwear. Precision engineered, culturally driven, and globally distributed.",
+    "Cold pressed oils and natural masalas for flavourful, everyday home cooking.",
   companyAddress: getEnvString("NEXT_PUBLIC_COMPANY_ADDRESS"),
   companyEmail: getEnvString("NEXT_PUBLIC_COMPANY_EMAIL"),
   companyPhone: getEnvString("NEXT_PUBLIC_COMPANY_PHONE"),
@@ -3560,7 +3560,7 @@ const validateBannerPayload = ({ imageUrl, targetUrl, width, height }) => {
 
 const createBanner = async (req, res) => {
   try {
-    const { imageUrl, targetUrl, title, subtitle, width, height, order = 0, isActive = true } = req.body;
+    const { imageUrl, mobileImageUrl, targetUrl, title, subtitle, width, height, order = 0, isActive = true } = req.body;
 
     let resolvedImageUrl = imageUrl?.trim();
     let imagePublicId = "";
@@ -3589,6 +3589,7 @@ const createBanner = async (req, res) => {
       title: title?.trim() || "",
       subtitle: subtitle?.trim() || "",
       imageUrl: resolvedImageUrl.trim(),
+      mobileImageUrl: String(mobileImageUrl || "").trim(),
       imagePublicId,
       targetUrl: targetUrl.trim(),
       width: width ? Number(width) : 1200,
@@ -3654,6 +3655,7 @@ const updateBanner = async (req, res) => {
       title: payload.title !== undefined ? payload.title : existing.title,
       subtitle: payload.subtitle !== undefined ? payload.subtitle : existing.subtitle,
       imageUrl: newImageUrl,
+      mobileImageUrl: payload.mobileImageUrl !== undefined ? String(payload.mobileImageUrl).trim() : existing.mobileImageUrl || "",
       imagePublicId: newPublicId,
       targetUrl: payload.targetUrl ? payload.targetUrl.trim() : existing.targetUrl,
       width: payload.width ? Number(payload.width) : existing.width || 1200,
