@@ -1326,6 +1326,8 @@ export const createOrder = async (req, res) => {
         payment_method: "COD",
         order_id: order.order_id,
         local_order_id: order.order_id,
+        amount: order.amount,
+        currency: order.currency,
         message: "Order placed successfully",
       });
     }
@@ -1539,7 +1541,7 @@ export const confirmPayment = async (req, res) => {
       notifyOrderConfirmed(order, await getOrderNotificationProfile(order));
     }
 
-    return res.status(200).json({ status: true, message: "Payment verified", order_id: order?.order_id });
+    return res.status(200).json({ status: true, message: "Payment verified", order_id: order?.order_id, amount: order?.amount, currency: order?.currency });
   } catch (error) {
     console.error("confirmPayment error:", error);
     return res.status(500).json({ status: false, message: "Failed to confirm payment" });
